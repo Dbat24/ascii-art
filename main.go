@@ -9,7 +9,7 @@ import (
 func main() {
 	// Validate The os.Args input
 	if len(os.Args) < 2 || len(os.Args) > 3 {
-		fmt.Println("Usage: go run . [string]\n	OR")
+		fmt.Println("Usage: go run . [string]")
 		fmt.Println("Usage: go run . [string] standard/thinkertoy/shadow")
 
 		os.Exit(1)
@@ -30,7 +30,7 @@ func main() {
 	}
 
 	if !validBanner[bannerName] {
-		fmt.Printf("the banner you gave %q is not a among valid banners standard/thinkertoy/shadow \n", bannerName)
+		fmt.Printf("the banner you gave %q is not among valid banners standard/thinkertoy/shadow \n", bannerName)
 		os.Exit(1)
 	}
 
@@ -56,7 +56,7 @@ func loadBanner(filename string) []string {
 }
 
 func splitInput(text string) []string {
-	texts := strings.Split(text, "\\n")
+	texts := strings.Split(text, "\n")
 	return texts
 }
 
@@ -66,10 +66,10 @@ func printArt(lines []string, banner []string) {
 			fmt.Println()
 			continue
 		}
-		for row := 0; row < 9; row++ {
+		for row := 1; row < 9; row++ {
 			for _, ch := range line {
 				ascii := int(ch)
-				fmt.Print(banner[(ascii-32)*9+row])
+				fmt.Print(banner[(ascii-32)* 9 + row])
 
 			}
 			fmt.Println()
